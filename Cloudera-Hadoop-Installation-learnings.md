@@ -9,7 +9,12 @@ Cloudera Hadoop 5.2.1 was deployed on an AWS cluster for a customer in the finan
 4. Root access to EC2 was not provided although SUDO access to root was provided.
 5. If was not possible for us to use Cloudera Director as the AWS credentials were unavailable.
 6. All ports in EC2 instances in the cluster were closed by default and the expectation was to specifically call out the ports that were to be opened and the location where the ports would be accessed.
-7.    
+   
+**Issues encountered **
 
+1. Cloudera Management Services stopped : In Cloudera Manager , Service Monitor, zookeeper  and Host Monitor were not coming up due to the lack of space in RHEL's  /var folder.  Host Monitor , Service Monitor , Zoo Keeper write in the /var/lib ( which consume the space of /var). The space was 4GB for /var. To resolve this issue another EBS disk of 50 Gb was added to /var to increase its space to 54 GB on all the 5 nodes.
 
+2. Mapreduce Shuffle failing : While running Map reduce program , the reducers were hanging due to the port 50060 which was not opened among the data nodes . The Job trackers (which were running on Datanodes) could not l able to copy the data from other nodes at the reduce stage leading reducers to hang . To resolve this issue , 50060 port was opened among the nodes
+
+3. Impala Daemons not started: Impala daemons were not coming up as while staring they get register themselves in Imapla StateStore server and take the meta data from Imapla Catalog server . The Port 24000 is required to open among the nodes for this communication. 
  
