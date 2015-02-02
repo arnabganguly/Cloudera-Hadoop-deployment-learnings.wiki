@@ -18,5 +18,5 @@ Cloudera Hadoop 5.2.1 was deployed on an AWS cluster for a customer in the finan
 
 3. Impala Daemons not started: Impala daemons were not coming up as while staring they get register themselves in Imapla StateStore server and take the meta data from Imapla Catalog server . The Port 24000 is required to open among the nodes for this communication. 
 
-4. All ports in all EC2 instances in the AWS cluster were blocked to begin with.CDH 5.2.1 needs a minimum a certain list of ports to function and I have added all the ports we opened. "Inbound" indicated intracluster communication. This could involve ports for Mapreduce Shuffle/Sort, Impala and Hive services. "Outbound" indicates ports which allow access to services of the cluster from a WEBUI. Tasktraker WEBUI is a good example. 
+4. All ports in all EC2 instances in the AWS cluster were blocked to begin with.CDH 5.2.1 needs a minimum a certain list of ports to function and I have added all the ports we opened. "Inbound" indicated intracluster communication. This could involve ports for Mapreduce Shuffle/Sort, Impala and Hive services. "Outbound" indicates ports which allow access to services of the cluster from a WEBUI. Tasktraker WEBUI is a good example. List of ports can be found at "List of Ports" section of the wiki. 
  
