@@ -1,6 +1,6 @@
 **Welcome to the Cloudera-Hadoop-deployment-learnings wiki!**
 
-Cloudera Hadoop 5.2.1 was deployed on an AWS cluster for a customer in the financial space. The IT security landscape was in complete lockdown given the regulatory requirements of this customer and hence installation on the AWS cluster proved to be exceedingly difficult. 
+Cloudera Hadoop 5.2.1 was deployed on an AWS cluster for a customer in the financial space. The IT security landscape was in complete lockdown given the regulatory requirements of this customer and hence installation on the AWS cluster proved to be exceedingly difficult. This is a live blog and I would update it as and when I learn more. 
 
 1. AWS credentials were not provided
 2. AWS EC2 PEM keys were not provided
@@ -17,4 +17,6 @@ Cloudera Hadoop 5.2.1 was deployed on an AWS cluster for a customer in the finan
 2. Mapreduce Shuffle failing : While running Map reduce program , the reducers were hanging due to the port 50060 which was not opened among the data nodes . The Job trackers (which were running on Datanodes) could not l able to copy the data from other nodes at the reduce stage leading reducers to hang . To resolve this issue , 50060 port was opened among the nodes
 
 3. Impala Daemons not started: Impala daemons were not coming up as while staring they get register themselves in Imapla StateStore server and take the meta data from Imapla Catalog server . The Port 24000 is required to open among the nodes for this communication. 
+
+4. All ports in all EC2 instances in the AWS cluster were blocked to begin with.CDH 5.2.1 needs a minimum a certain list of ports to function and I have added all the ports we opened. "Inbound" indicated intracluster communication. This could involve ports for Mapreduce Shuffle/Sort, Impala and Hive services. "Outbound" indicates ports which allow access to services of the cluster from a WEBUI. Tasktraker WEBUI is a good example. 
  
